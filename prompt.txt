@@ -1,0 +1,14 @@
+请帮我写一份工程代码，使用Pytorch框架，读取一个npy数据库文件，例如xxx.npy，这个数据库有大约10万行，每一行有12000个元素，用前8000个元素做输入，预测后4000个元素，使用Pearson相关系数作为loss指标。我希望整体的项目文件中有训练器trainner文件，数据库文件dataset，若干个可供调用的深度学习网络模型，例如CNN，Transformer，Unet等等。最后我还希望能够利用matplotlib可视化训练等过程，例如loss的下降。还有训练的结果，例如测试集的准确率和相关系数的分布情况。
+
+
+
+python train.py ~/Data/ReacSpec/sml_ir_norm_4000.npy \
+  --model transunet \
+  --epochs 20 \
+  --batch-size 32 \
+  --lr 2e-4 \
+  --scheduler cosine \
+  --loss-type hybrid --pearson-weight 0.7 \
+  --dropout 0.2 \
+  --weight-decay 1e-4 \
+  --device cuda
